@@ -1,6 +1,10 @@
-# Tutorial of Beamformer-based Imaging of Phase-Amplitude Coupling (BIPAC)
+# Beamformer-based Imaging of Phase-Amplitude Coupling (BIPAC)
 
-## Author: Hui-Ling Chan (Email: hlchan@cs.nctu.edu.tw)
+### Hui-Ling Chan, Ph.D.
+Postdoctoral Researcher,
+Department of Computer Science, 
+National Chiao-Tung University,
+Hsinchu, Taiwan
 
 ## Introduction to BIPAC
 
@@ -8,9 +12,60 @@ BIPAC has been published in IEEE EMBC 2015 [1] and the paper was awarded as the 
 
 ## Load Example Data
 
-The MEG data used in this tutorial was acquired by Elekta Neuromag Vector View 306 Channel MEG during a self-paced finger lifting experiment, which has been used to demonstrate the accuracy of maximum contrast beamformer (MCB) [2]. The anatomy data used in this tutorial is the MRI template Colin27, which is built in Brainstorm. To load the example data into Brainstorm, select _File > Load from zip file_
+Please download the example data here: [Tutorial_FingerLifting.zip](https://drive.google.com/a/g2.nctu.edu.tw/file/d/0B0iQX9P-3mUhak9fejhQVnRleGs/view?usp=sharing).
 
-[[/images/LoadData.jpg|alt=Test{:height="36px" width="36px"}]]
+The MEG data used in this tutorial was acquired by Elekta Neuromag Vector View 306 Channel MEG during a self-paced finger lifting experiment, which has been used to demonstrate the accuracy of maximum contrast beamformer (MCB) [2]. An empty-room MEG data is also included, which has been processed by using _Apply SSP & CTF compensation_ in Brainstorm. The anatomy data used in this tutorial is the MRI template **Colin27**, which is built in Brainstorm. To load the example data into Brainstorm, select _File > Load from zip file_ and then select _Tutorial_FingerLifting.zip_. A subject containing empty-room data and finger-lifting data will be shown in the data explorer window. 
+
+[[/images/LoadData.png|alt=LoadData]]
+
+## Data Observation
+### Frequency Components
+* Step1: 
+Drag trials of preprocessed MEG trials to input window, and press RUN
+* Step2: 
+Select _Frequency > Power spectrum density (Welch) > Edit (PSD options)_. Set output to **save average PSD values (across trials)** to reduce the data size of output results. Then press OK and press Run.
+
+[[/images/PowerSpectrum1.png|alt=PowerSpecturm_Setting]]
+
+* Step3: 
+Double click on the output file _PSD: 1/1000ms Avg, Power (MEG GRAD)_ to show power spectrum density. Then right-click on the figure and select **2D Sensor cap**.
+
+[[/images/PowerSpectrum2.png|alt=PowerSpecturm_Open_Result]]
+
+* Step4: 
+Use left or right arrow on keyboard to show the power distributed on the 2D sensor cap for a different frequency. Find the frequency bands that you are interested in for further cross-frequency analysis.
+
+[[/images/PowerSpectrum3.png|alt=PowerSpecturm_Result_At_Frequencies_14_22_38_Hz]]
+
+### Time-Frequency Distributions
+
+* Step1: 
+Drag trials of preprocessed MEG trials to input window, and press RUN
+* Step2: 
+Select _Frequency > Time-Frequency (Morlet wavelets)_ and then set spectrual flattening to **1/f compensation**. Then edit _Morlet wavelet options_: Set output to **save average time-frequency maps (across trials)** to reduce the data size of output results. Then press OK and press Run.
+
+[[/images/TimeFrequency1.png|alt=TimeFrequencySetting]]
+
+* Step 3: Right-click on the output file and select _2D Layout (maps)_ from the popup window. Then the time-frequnecy maps of all GRAD channels will be displayed. You may left-click and move-down or -up to change the colormap.
+
+[[/images/TimeFrequency2.png|alt=TimeFrequencyResults]]
+
+* Step 4: Left-click on any of the time-frequency map to individually display the map in a new window. Find the frequency bands that you are interested in for further cross-frequency analysis.
+
+[[/images/TimeFrequency3.png|alt=TimeFrequency_at_Channel_1813_0242_1332_2613]]
+
+### Summary
+
+The above results demonstrate that high gamma activity in the sensorimotor area may couple to the alpha and beta activity in the same area or other areas. We will first select a seed based on the peak location of gamma brain activity within the sensorimotor area, and then estimate cortical distributions of seed-based alpha-gamma and beta-gamma PAC. 
+
+## Seed Selection
+
+### Noise Covariance at Gamma Band 
+(Covariance Matrix of MEG/EEG data during Control State) 
+
+### Cortical Distribution of Brain Activity at Gamma Band  
+
+
 
 ## Reference
 [1] Chan, H.-L., Y.-S. Chen, L.-F. Chen, and S. Baillet (2015b), 'Beamformer-based imaging of phase-amplitude coupling using electromagnetic brain activity', 37th Conf. Proc. IEEE Eng. Med. Biol. Soc. (Milan, Italy), 7558-61.
