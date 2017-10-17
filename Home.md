@@ -61,7 +61,7 @@ The following steps demonstrate how to obtain seed location and seed activity by
 
 ### Computation of Noise Covariance at Gamma Band 
 
-* Step 1: Drag the empty-room file **Raw (5.99s,131.79s)** to the FilesA window and press RUN. 
+* Step 1: Drag the empty-room file **Raw (5.99s,131.79s)** to _Process1_ and press RUN. 
 
 * Step 2: In the pipeline editor, select _Pre-Process > Notch filter_, which is to reduce power-line contamination (**60 Hz** in Taiwan). Then select _Pre-Process > Bandpass filter_, which is to filter out signal at gamma band (**35-56 Hz**). Finally, select _Source > Compute Covariance (noise or data)_ as well as check **Noise covariance** and **Copy to other folders**. Press Run. 
 
