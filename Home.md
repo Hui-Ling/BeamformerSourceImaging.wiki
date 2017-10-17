@@ -60,8 +60,13 @@ The above results demonstrate that high gamma activity in the sensorimotor area 
 
 ## Seed Selection
 
+The following steps demonstrate how to obtain seed location and seed activity by using MCB. MCB is used to estimate the significance of sources in the manner of power contrast between active state and control state. In this tutorial, the control state is from the data recorded in an empty room.  
+
 ### Computation of Noise Covariance at Gamma Band 
 (Covariance Matrix of MEG/EEG data during Control State) 
+* Step 1: Drag the empty-room file **Raw (5.99s,131.79s)** to the FilesA window and press RUN. 
+
+* Step 2: In the pipeline editor, select _Pre-Process > Notch filter_, which is to reduce powerline contamination. Then select _Pre-Process > Bandpass filter_, which is to filter out signal at gamma band. Finally, select _Source > Compute Covariance (noise or data)_ and check **Copy to other folders**. Press Run. 
 
 [[/images/noisecov1.png|alt=NoiseCovarianceSettingResults]]
 
