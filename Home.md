@@ -112,19 +112,34 @@ The temporal dynamics of activity at scouts may provide more information for you
 
 ### Extraction of Seed Activity
 
-* Step 1: Drag trials of bandpassed MEG data to _Process1_. Select the **brain mark**. Then press RUN.
+* Step 1: Drag trials of _bandpassed_ MEG data to _Process1_. Select the **brain mark**. Then press RUN.
 
-* Step 2: Select Extract > Scouts time series. Select one of the scouts as the seed (scout **1** in this tutorial). Check **Concatenate output in one unique matrix**. Then press Run.
+* Step 2: Select _Extract > Scouts time series_. Select one of the scouts as the seed (scout **1** in this tutorial). Check **Concatenate output in one unique matrix**. Then press Run.
 
 [[/images/SeedActivity.png|alt=ExtractSeedActivity]]
 
 ## Computation of alpha-gamma and beta-gamma PAC maps using BIPAC
 
+Step 1: Put trials of MEG data to _FilesA_ of _Process2_ and the scout activity file _Scouts: 1(5 | band (168))_  to _FilesB_ of _Process2_. Press RUN.
+
+Step 2: Select _Connectivity > Beamformer-based connectivity imaging_. 
+
+Step 3: Set parameters for the computation of alpha-gamma PAC and then press Run.
+
+1. Methods (Measures) - 
+2. Options for BIPAC (ESC) -  
+3. Estimation options (Files A) - 
+4. Reference signal options (Files B) -  
+
 [[/images/BIPACsetting1.png|alt=BIPACsetting]]
 
 [[/images/BIPACsetting2.png|alt=BIPACparameter]]
 
+Step 4: Double-click on the output file.
+
 [[/images/BIPACresults1.png|alt=alpha-gammaPAC]]
+
+Step 5: Set parameters for the computation of beta-gamma PAC and then press Run.
 
 [[/images/BIPACresults2.png|alt=beta-gammaPAC]]
 
