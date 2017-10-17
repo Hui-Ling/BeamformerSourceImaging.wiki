@@ -1,10 +1,6 @@
 # Beamformer-based Imaging of Phase-Amplitude Coupling (BIPAC)
 
-### Hui-Ling Chan, Ph.D.
-Postdoctoral Researcher,
-Department of Computer Science, 
-National Chiao-Tung University,
-Hsinchu, Taiwan
+### Author: Hui-Ling Chan, Ph.D.
 
 ## Introduction to BIPAC
 
@@ -12,7 +8,7 @@ BIPAC has been published in IEEE EMBC 2015 [1] and the paper was awarded as the 
 
 ## Load Example Data
 
-Please contact me to get the access of example data. After obtaining access right, the example data can be downloaded here: [Tutorial_FingerLifting.zip](https://drive.google.com/a/g2.nctu.edu.tw/file/d/0B0iQX9P-3mUhak9fejhQVnRleGs/view?usp=sharing).
+Please contact me to get the access of example data (Email: hlchan@cs.nctu.edu.tw). After obtaining access right, the example data can be downloaded here: [Tutorial_FingerLifting.zip](https://drive.google.com/a/g2.nctu.edu.tw/file/d/0B0iQX9P-3mUhak9fejhQVnRleGs/view?usp=sharing).
 
 The MEG data used in this tutorial was acquired by Elekta Neuromag Vector View 306 Channel MEG during a self-paced finger lifting experiment, which has been used to demonstrate the accuracy of maximum contrast beamformer (MCB) [2]. An empty-room MEG data is also included, which has been processed by using _Apply SSP & CTF compensation_ in Brainstorm. The anatomy data used in this tutorial is the MRI template **Colin27**, which is built in Brainstorm. To load the example data into Brainstorm, select _File > Load from zip file_ and then select _Tutorial_FingerLifting.zip_. A subject containing empty-room data and finger-lifting data will be shown in the data explorer window. 
 
