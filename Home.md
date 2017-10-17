@@ -12,7 +12,7 @@ BIPAC has been published in IEEE EMBC 2015 [1] and the paper was awarded as the 
 
 ## Load Example Data
 
-Please download the example data here: [Tutorial_FingerLifting.zip](https://drive.google.com/a/g2.nctu.edu.tw/file/d/0B0iQX9P-3mUhak9fejhQVnRleGs/view?usp=sharing).
+Please contact me to get the access of example data. After obtaining access right, the example data can be downloaded here: [Tutorial_FingerLifting.zip](https://drive.google.com/a/g2.nctu.edu.tw/file/d/0B0iQX9P-3mUhak9fejhQVnRleGs/view?usp=sharing).
 
 The MEG data used in this tutorial was acquired by Elekta Neuromag Vector View 306 Channel MEG during a self-paced finger lifting experiment, which has been used to demonstrate the accuracy of maximum contrast beamformer (MCB) [2]. An empty-room MEG data is also included, which has been processed by using _Apply SSP & CTF compensation_ in Brainstorm. The anatomy data used in this tutorial is the MRI template **Colin27**, which is built in Brainstorm. To load the example data into Brainstorm, select _File > Load from zip file_ and then select _Tutorial_FingerLifting.zip_. A subject containing empty-room data and finger-lifting data will be shown in the data explorer window. 
 
@@ -79,7 +79,7 @@ The following steps demonstrate how to obtain seed location and seed activity by
 
 [[/images/headmodel.png|alt=HeadModel]]
 
-* Step 3: Drag trials of preprocessed MEG trials to input window, and press RUN.
+* Step 3: Drag trials of preprocessed MEG trials to _Process1_, and press RUN.
 
 * Step 4: Select _Pre-process > Bandpass_ to filter out the data at gamma frequency band (**35-56 Hz**). Then select _Source > Beamformer: Maximum Contrast (speedup)_. After setting the parameters, press Run. The meaning of every parameter is described below: 
 
@@ -89,19 +89,32 @@ The following steps demonstrate how to obtain seed location and seed activity by
 
 [[/images/gammaMCB1.png|alt=MCBSetting_gamma_band]]
 
-* Step 5: Drag the output file gamma source: MCB
+* Step 5: Drag the output f maps _gamma source: MCB/fmap (Unconstr, no bl, ws:-581-579ms, tr:4ms)_ to _Process1_. Select _Average > Average time_ and set the time window to average f maps ([-500, 500] ms in this tutorial). Press Run.
 
 [[/images/gammaMCB2.png|alt=AvgMCBmapSetting]]
+
+* Step 6: Double clicked on the output file _gamma source: MCB/fmap (Unconstr, no bl, ws:-581-579ms, tr:4ms)|abs|avg(-499ms, 499ms)_ to display the averaged f map. Press 0, 1, 2, ..., or 9 to show a different view of results.  
 
 [[/images/gammaMCB3.png|alt=AvgMCBmapResults]]
 
 ### Selection of Seed Location
 
+There are two ways to select seed: data-driven selection or manual selection.
+
+* Data-driven selection: Select the peak position as a new scout by using  Scout > Sources > maximal value (new scout).  
+* Manual selection: Left-click on the **cross mark** and then left click on the location you want to select as seed.
+
 [[/images/SelectScout1.png|alt=SelectScouts]]
+
+The temporal dynamics of activity at scouts may provide more information for you to select a seed. To show the temporal dynamic, double click on the file _gamma source: MCB/fmap (Unconstr, no bl, ws:-581-579ms, tr:4ms)_, check **Scouts** to overlay, select all of the scouts that you are interested in, and click the **waveform mark**. 
 
 [[/images/SelectScout2.png|alt=ScoutTemporalProfile]]
 
 ### Extraction of Seed Activity
+
+* Step 1: Drag trials of bandpassed MEG data to _Process1_. Select the **brain mark**. Then press RUN.
+
+* Step 2: Select Extract > Scouts time series. Select one of the scouts as the seed (scout **1** in this tutorial). Check **Concatenate output in one unique matrix**. Then press Run.
 
 [[/images/SeedActivity.png|alt=ExtractSeedActivity]]
 
