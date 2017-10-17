@@ -63,16 +63,22 @@ The above results demonstrate that high gamma activity in the sensorimotor area 
 The following steps demonstrate how to obtain seed location and seed activity by using MCB. MCB is used to estimate the significance of sources in the manner of power contrast between active state and control state. In this tutorial, the control state is from the data recorded in an empty room.  
 
 ### Computation of Noise Covariance at Gamma Band 
-(Covariance Matrix of MEG/EEG data during Control State) 
+
 * Step 1: Drag the empty-room file **Raw (5.99s,131.79s)** to the FilesA window and press RUN. 
 
-* Step 2: In the pipeline editor, select _Pre-Process > Notch filter_, which is to reduce powerline contamination. Then select _Pre-Process > Bandpass filter_, which is to filter out signal at gamma band. Finally, select _Source > Compute Covariance (noise or data)_ and check **Copy to other folders**. Press Run. 
+* Step 2: In the pipeline editor, select _Pre-Process > Notch filter_, which is to reduce power-line contamination (**60 Hz** in Taiwan). Then select _Pre-Process > Bandpass filter_, which is to filter out signal at gamma band (**35-56 Hz**). Finally, select _Source > Compute Covariance (noise or data)_ as well as check **Noise covariance** and **Copy to other folders**. Press Run. 
 
 [[/images/noisecov1.png|alt=NoiseCovarianceSettingResults]]
 
 ### Computation of Cortical Distribution of Brain Activity at Gamma Band  
 
+* Step 1: Right-click on the channel file of lh_raw_clean_notch: _Neuromag channels (319)_. Select _Compute head model_ of the popup window. 
+
+* Step 2: Select Cortex surface and press Run. Then Overlapping spheres will be displayed in the data explorer window. The green color indicates the current selection of head model for the use in source estimation.   
+
 [[/images/headmodel.png|alt=HeadModel]]
+
+* Step 3: Select Cortex surface and press Run. Then Overlapping spheres will be displayed in the data explorer window. The green color indicates the current selection of head model for the use in source estimation.  
 
 [[/images/gammaMCB1.png|alt=MCBSetting_gamma_band]]
 
