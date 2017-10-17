@@ -40,7 +40,8 @@ Use left or right arrow on keyboard to show the power distributed on the 2D sens
 ### Time-Frequency Distributions
 
 * Step1: 
-Drag trials of preprocessed MEG trials to input window, and press RUN
+Drag trials of preprocessed MEG trials to input window, and press RUN.
+
 * Step2: 
 Select _Frequency > Time-Frequency (Morlet wavelets)_ and then set spectrual flattening to **1/f compensation**. Then edit _Morlet wavelet options_: Set output to **save average time-frequency maps (across trials)** to reduce the data size of output results. Then press OK and press Run.
 
@@ -74,13 +75,21 @@ The following steps demonstrate how to obtain seed location and seed activity by
 
 * Step 1: Right-click on the channel file of lh_raw_clean_notch: _Neuromag channels (319)_. Select _Compute head model_ of the popup window. 
 
-* Step 2: Select Cortex surface and press Run. Then Overlapping spheres will be displayed in the data explorer window. The green color indicates the current selection of head model for the use in source estimation.   
+* Step 2: Select _Cortex surface_ and press Run. Then **Overlapping spheres** will be displayed in the data explorer window. The green color indicates the current selection of head model for the use in source estimation.   
 
 [[/images/headmodel.png|alt=HeadModel]]
 
-* Step 3: Select Cortex surface and press Run. Then Overlapping spheres will be displayed in the data explorer window. The green color indicates the current selection of head model for the use in source estimation.  
+* Step 3: Drag trials of preprocessed MEG trials to input window, and press RUN.
+
+* Step 4: Select _Pre-process > Bandpass_ to filter out the data at gamma frequency band (**35-56 Hz**). Then select _Source > Beamformer: Maximum Contrast (speedup)_. After setting the parameters, press Run. The meaning of every parameter is described below: 
+
+* * Options: Dipole orientation - Select **unconstrained** and set the time range to be **[-500, 500] ms**. 
+* * Options: Spatial filter - Check **Save spatial filters** because it is required for the extraction of seed activity. Set time range to be **[-500, 500] ms**. Increasing _regularization parameter_ may obtain a smoother cortical distribution. 
+* * Options: Active state (for f-statistic map) - DOI indicate the time period of active state for the computation of f maps. In this tutorial, the setting represents that a 35-ms sliding window slides within [-600, 600] ms in a step of 4 ms. 
 
 [[/images/gammaMCB1.png|alt=MCBSetting_gamma_band]]
+
+* Step 5: Drag the output file gamma source: MCB
 
 [[/images/gammaMCB2.png|alt=AvgMCBmapSetting]]
 
