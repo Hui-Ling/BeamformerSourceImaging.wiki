@@ -60,15 +60,43 @@ The above results demonstrate that high gamma activity in the sensorimotor area 
 
 ## Seed Selection
 
-### Noise Covariance at Gamma Band 
+### Computation of Noise Covariance at Gamma Band 
 (Covariance Matrix of MEG/EEG data during Control State) 
 
-### Cortical Distribution of Brain Activity at Gamma Band  
+[[/images/noisecov1.png|alt=NoiseCovarianceSettingResults]]
 
+### Computation of Cortical Distribution of Brain Activity at Gamma Band  
 
+[[/images/headmodel.png|alt=HeadModel]]
+
+[[/images/gammaMCB1.png|alt=MCBSetting_gamma_band]]
+
+[[/images/gammaMCB2.png|alt=AvgMCBmapSetting]]
+
+[[/images/gammaMCB3.png|alt=AvgMCBmapResults]]
+
+### Selection of Seed Location
+
+[[/images/SelectScout1.png|alt=SelectScouts]]
+
+[[/images/SelectScout2.png|alt=ScoutTemporalProfile]]
+
+### Extraction of Seed Activity
+
+[[/images/SeedActivity.png|alt=ExtractSeedActivity]]
+
+## Computation of alpha-gamma and beta-gamma PAC maps using BIPAC
+
+[[/images/BIPACsetting1.png|alt=BIPACsetting]]
+
+[[/images/BIPACsetting2.png|alt=BIPACparameter]]
+
+[[/images/BIPACresults1.png|alt=alpha-gammaPAC]]
+
+[[/images/BIPACresults2.png|alt=beta-gammaPAC]]
 
 ## Reference
-[1] Chan, H.-L., Y.-S. Chen, L.-F. Chen, and S. Baillet (2015b), 'Beamformer-based imaging of phase-amplitude coupling using electromagnetic brain activity', 37th Conf. Proc. IEEE Eng. Med. Biol. Soc. (Milan, Italy), 7558-61.
+[1] Chan, H.-L., Y.-S. Chen, L.-F. Chen, and S. Baillet (2015), 'Beamformer-based imaging of phase-amplitude coupling using electromagnetic brain activity', 37th Conf. Proc. IEEE Eng. Med. Biol. Soc. (Milan, Italy), 7558-61.
 
 [2] Chen, Y.-S., C.-Y. Cheng, J.-C. Hsieh, and L.-F. Chen (2006), 'Maximum contrast beamformer for electromagnetic mapping of brain activity', IEEE Trans. Biomed., 53 (9), 1765-74.
 
