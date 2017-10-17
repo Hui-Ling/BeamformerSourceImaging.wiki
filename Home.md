@@ -85,7 +85,7 @@ The following steps demonstrate how to obtain seed location and seed activity by
 
 1. Options: Dipole orientation - Select **unconstrained** and set the time range to be **[-500, 500] ms**. 
 2. Options: Spatial filter - Check **Save spatial filters** because it is required for the extraction of seed activity. Set time range to be **[-500, 500] ms**. Increasing _regularization parameter_ may obtain a smoother cortical distribution. 
-3. Options: Active state (for f-statistic map) - DOI indicate the time period of active state for the computation of f maps. In this tutorial, the setting represents that a 35-ms sliding window slides within [-600, 600] ms in a step of 4 ms. 
+3. Options: Active state (for f-statistic map) - DOI indicates the time period for the computation of f maps. The size of a sliding window represents the length of the active state. In this tutorial, the setting represents that a 35-ms sliding window slides within [-600, 600] ms in a step of 4 ms. 
 
 [[/images/gammaMCB1.png|alt=MCBSetting_gamma_band]]
 
