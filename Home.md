@@ -39,7 +39,7 @@ Use left or right arrow on keyboard to show the power distributed on the 2D sens
 Drag trials of preprocessed MEG trials to input window, and press RUN.
 
 * Step2: 
-Select _Frequency > Time-Frequency (Morlet wavelets)_ and then set spectrual flattening to **1/f compensation**. Then edit _Morlet wavelet options_: Set output to **save average time-frequency maps (across trials)** to reduce the data size of output results. Then press OK and press Run.
+Select _Frequency > Time-Frequency (Morlet wavelets)_ and then set spectral flattening to **1/f compensation**. Then edit _Morlet wavelet options_: Set output to **save average time-frequency maps (across trials)** to reduce the data size of output results. Then press OK and press Run.
 
 [[/images/TimeFrequency1.png|alt=TimeFrequencySetting]]
 
@@ -53,11 +53,11 @@ Select _Frequency > Time-Frequency (Morlet wavelets)_ and then set spectrual fla
 
 ### Summary
 
-The above results demonstrate that high gamma activity in the sensorimotor area may couple to the alpha and beta activity in the same area or other areas. We will first select a seed based on the peak location of gamma brain activity within the sensorimotor area, and then estimate cortical distributions of seed-based alpha-gamma and beta-gamma PAC. 
+The above results demonstrate that high gamma activity in the sensorimotor area may couple to the alpha and beta activity in the same area or other areas. This tutorial describes the procedure to compute the spatiotemporal distribution of cross-frequency coupling between the gamma activity at a sensorimotor seed and the whole brain activity in the alpha/beta frequency bands by using BIPAC. Hereafter, you will see the operations including (1) selection of a seed location based on the peak location of gamma brain activity, (2) extraction of the seed activity, and (3) estimation of seed-based alpha-gamma and beta-gamma PAC maps. 
 
 ## Seed Selection
 
-The following steps demonstrate how to obtain seed location and seed activity by using MCB. MCB is used to estimate the significance of sources in the manner of power contrast between active state and control state. In this tutorial, the control state is from the data recorded in an empty room.  
+The following steps demonstrate how to obtain seed location by using MCB. MCB is used to estimate the significance of sources in the manner of power contrast between active state and control state. In this tutorial, the control state is from the data recorded in an empty room. 
 
 ### Computation of Noise Covariance at Gamma Band 
 
@@ -106,43 +106,49 @@ The temporal dynamics of activity at scouts may provide more information for you
 
 [[/images/SelectScout2.png|alt=ScoutTemporalProfile]]
 
-### Extraction of Seed Activity
-
-* Step 1: Drag trials of _bandpassed_ MEG data to _Process1_. Select the **brain mark**. Then press RUN.
+## Extraction of Seed Activity
+In this step, the gamma activity at the selected seed location of every trial is extracted and then concatenated to be a unique matrix. The matrix will be used as a reference signal for BIPAC computation.
+   
+* Step 1: Put trials of bandpass MEG data, _5  | band (168 files)_, to _Process1_. Select the **brain mark**. Then press RUN.
 
 * Step 2: Select _Extract > Scouts time series_. Select one of the scouts as the seed (scout **1** in this tutorial). Check **Concatenate output in one unique matrix**. Then press Run.
 
 [[/images/SeedActivity.png|alt=ExtractSeedActivity]]
 
 ## Computation of alpha-gamma and beta-gamma PAC maps using BIPAC
+The computation of BIPAC requires two types of input files: (1) trials of MEG measurements and (2) a matrix containing all trials of seed activity. Instead of Process1, running BIPAC requires selecting _Process2_ as input windows. 
 
-Step 1: Put trials of MEG data to _FilesA_ of _Process2_ and the scout activity file _Scouts: 1(5 | band (168))_  to _FilesB_ of _Process2_. Press RUN.
+Step 1: Put trials of MEG data to _FilesA_ of _Process2_ and the file of seed activity, _Scouts: 1(5 | band (168))_,  to _FilesB_ of _Process2_. Press RUN.
 
 Step 2: Select _Connectivity > Beamformer-based connectivity imaging_. 
 
-Step 3: Set parameters for the computation of alpha-gamma PAC and then press Run.
+Step 3: Set parameters for the computation of alpha-gamma PAC and then press Run. 
 
-1. Methods (Measures) - 
-2. Options for BIPAC (ESC) -  
-3. Estimation options (Files A) - 
-4. Reference signal options (Files B) -  
+1. Comment - The prefix of the name of output files.
+2. Methods (Measures) - SILSC is for seed-based correlation imaging and BIPAC is for seed-based PAC imaging. In this tutorial, please select **BIPAC**.
+3. Options for BIPAC (ESC) - Nesting and nested frequency bands for PAC estimation, which should be set as alpha (**[8,12]Hz**) and gamma ([35,56]Hz) bands for the computation of alpha-gamma PAC. The ranges of a frequency band can be set as [0,0]Hz if the inputs are bandpass signals. In this tutorial, the reference signals placed in _FileB_ are trials of seed activity in _gamma band_. Thus, the nested frequency band can be set as **[0,0]Hz**.     
+4. Estimation options (Files A) - _Minimum variance time window_ is used in the computation of beamforming spatial filter. It should cover the time ranges that brain sources are activated. _Time range of interest_ is to define the time period to compute PAC and a sliding window moves within this time period in a step of _Temporal resolution_. For every step, a PAC map is computed. A small value of temporal resolution increases computation time. The _Minimum variance time window_ should be large enough to cover _Time range of interest_. Previously, the time-frequency maps show strong alpha and beta oscillations before performing finger-lifting and some of the oscillations decrease before or after performing the tasks. 
+Thus, we set a large time window **[-500, 500]ms** for _Minimum variance time window_ and _Time range of interest_ to cover these changes of oscillations. _Sliding window size_ defines the size of the sliding window and should be the same as the length of the reference signal, which is **800 ms** in this tutorial. _Regularization parameter_ influences the shape of a spatial filter, where a large value prevents overfitting but also allows more leakages from nearby sources. The default value **0.3%** is selected based on our simulation experiments.  
+5. Reference signal options (Files B) - Select **Fixed time range (Absolute)** and set _Time range to extract ref signal_ as **[-400, 400]ms**. In this case, the gamma activity at seed during [-400,400]ms is used to compute the coupling with the alpha activity of other regions during [-500,300]ms, [-496,304]ms, ..., [-300, 500]ms. Set _Temporal resolution to extract ref signal_ as **0 ms**. This parameter is for the use in the study of multiple reference signals (function under development) [3]. _Baseline_ defines the time period of baseline and a setting of [0,0] ms represents no baseline correction for the reference signal.     
 
 [[/images/BIPACsetting1.png|alt=BIPACsetting]]
 
 [[/images/BIPACsetting2.png|alt=BIPACparameter]]
 
-Step 4: Double-click on the output file.
+Step 4: Double-click on the output file _alpha-gamma: BIPAC: ESC(-499_499ms)_ to show PAC maps. Right-click on the popup window and select _Snapshot > Time contact sheet: Figure_. In the window of _Contact sheet_, set _Start time_ as **-100 ms**, _Stop time_ as **100 ms**, and _Number of snapshots_ to be **20**. Press OK.  
 
 [[/images/BIPACresults1.png|alt=alpha-gammaPAC]]
 
-Step 5: Set parameters for the computation of beta-gamma PAC and then press Run.
+Step 5: Set parameters for the computation of beta-gamma PAC and then press Run. Except for **[12,28]Hz** of _Nesting frequency band_, the parameter values are the same as those used in Step 3. 
 
 [[/images/BIPACresults2.png|alt=beta-gammaPAC]]
 
 ## Reference
-[1] Chan, H.-L., Y.-S. Chen, L.-F. Chen, and S. Baillet (2015), 'Beamformer-based imaging of phase-amplitude coupling using electromagnetic brain activity', 37th Conf. Proc. IEEE Eng. Med. Biol. Soc. (Milan, Italy), 7558-61.
+[1] Chan, H.-L., Y.-S. Chen, L.-F. Chen, and S. Baillet (2015), 'Beamformer-based imaging of phase-amplitude coupling using electromagnetic brain activity', 37th Conf. Proc. IEEE Eng. Med. Biol. Soc. (Milan, Italy).
 
 [2] Chen, Y.-S., C.-Y. Cheng, J.-C. Hsieh, and L.-F. Chen (2006), 'Maximum contrast beamformer for electromagnetic mapping of brain activity', IEEE Trans. Biomed., 53 (9), 1765-74.
+
+[3] Chan, H.-L., Y.-S. Chen, L.-F. Chen (2011), 'Maximum multiple-correlation beamformer for estimating source connectivities in electromagnetic brain activities', 33rd Conf. Proc. IEEE Eng. Med. Biol. Soc. (Boston, USA).
 
 
 
