@@ -39,11 +39,11 @@ Use left or right arrow on keyboard to show the power distributed on the 2D sens
 Drag trials of preprocessed MEG trials to input window, and press RUN.
 
 * Step2: 
-Select _Frequency > Time-Frequency (Morlet wavelets)_ and then set spectral flattening to **1/f compensation**. Then edit _Morlet wavelet options_: Set output to **save average time-frequency maps (across trials)** to reduce the data size of output results. Then press OK and press Run.
+Select _Frequency > Time-Frequency (Morlet wavelets)_ and then set spectral flattening to **1/f compensation**. Then edit _Morlet wavelet options_ by setting _Output_ to **save average time-frequency maps (across trials)**, which largely reduces the data size of output results. Then press OK and press Run.
 
 [[/images/TimeFrequency1.png|alt=TimeFrequencySetting]]
 
-* Step 3: Right-click on the output file and select _2D Layout (maps)_ from the popup window. Then the time-frequnecy maps of all GRAD channels will be displayed. You may left-click and move-down or -up to change the colormap.
+* Step 3: Right-click on the output file and select _2D Layout (maps)_ from the popup window. Then the time-frequency maps of all GRAD channels will be displayed. You may left-click and move-down or -up to change the colormap.
 
 [[/images/TimeFrequency2.png|alt=TimeFrequencyResults]]
 
@@ -71,7 +71,7 @@ The following steps demonstrate how to obtain seed location by using MCB. MCB is
 
 * Step 1: Right-click on the channel file of lh_raw_clean_notch: _Neuromag channels (319)_. Select _Compute head model_ of the popup window. 
 
-* Step 2: Select _Cortex surface_ and press Run. Then **Overlapping spheres** will be displayed in the data explorer window. The green color indicates the current selection of head model for the use in source estimation.   
+* Step 2: Select _Cortex surface_ and press Run. Then **Overlapping spheres** will be displayed in the data explorer window. The green color indicates the current selection of the head model for the use in source estimation.   
 
 [[/images/headmodel.png|alt=HeadModel]]
 
