@@ -19,7 +19,7 @@ The MEG data used in this tutorial was acquired by Elekta Neuromag Vector View 3
 * Step1: 
 Drag trials of preprocessed MEG trials to input window, and press RUN
 * Step2: 
-Select _Frequency > Power spectrum density (Welch) > Edit (PSD options)_. Set output to **save average PSD values (across trials)** to reduce the data size of output results. Then press OK and press Run.
+Select _Frequency > Power spectrum density (Welch) > Edit (PSD options)_. Set _Output_ to be **save average PSD values (across trials)**, which can largely reduce the data size of output results. Then press OK and press Run.
 
 [[/images/PowerSpectrum1.png|alt=PowerSpecturm_Setting]]
 
@@ -39,7 +39,7 @@ Use left or right arrow on keyboard to show the power distributed on the 2D sens
 Drag trials of preprocessed MEG trials to input window, and press RUN.
 
 * Step2: 
-Select _Frequency > Time-Frequency (Morlet wavelets)_ and then set spectral flattening to **1/f compensation**. Then edit _Morlet wavelet options_ by setting _Output_ to **save average time-frequency maps (across trials)**, which largely reduces the data size of output results. Then press OK and press Run.
+Select _Frequency > Time-Frequency (Morlet wavelets)_ and then set _spectral flattening_ to be **1/f compensation**. Then edit _Morlet wavelet options_ by setting _Output_ to **save average time-frequency maps (across trials)**, which largely reduces the data size of output results. Then press OK and press Run.
 
 [[/images/TimeFrequency1.png|alt=TimeFrequencySetting]]
 
