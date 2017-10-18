@@ -1,6 +1,6 @@
 # Beamformer-based Imaging of Phase-Amplitude Coupling (BIPAC)
 
-### Author: Hui-Ling Chan, Ph.D.
+### Author: Hui-Ling Chan
 
 ## Introduction to BIPAC
 
