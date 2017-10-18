@@ -115,8 +115,8 @@ In this step, the gamma activity at the selected seed location of every trial is
 
 [[/images/SeedActivity.png|alt=ExtractSeedActivity]]
 
-## Computation of alpha-gamma and beta-gamma PAC maps using BIPAC
-The computation of BIPAC requires two types of input files: (1) trials of MEG measurements and (2) a matrix containing all trials of seed activity. Instead of Process1, running BIPAC requires selecting _Process2_ as input windows. 
+## Computation of PAC Maps Using BIPAC
+The computation of BIPAC requires two types of input files: (1) trials of MEG measurements and (2) a matrix containing all trials of seed activity. Instead of Process1, running BIPAC requires selecting _Process2_ as input windows. Hereafter, we will show the steps to obtain alpha-gamma and beta-gamma PAC maps referenced at the selected seed location (Scout 1).
 
 Step 1: Put trials of MEG data to _FilesA_ of _Process2_ and the file of seed activity, _Scouts: 1(5 | band (168))_,  to _FilesB_ of _Process2_. Press RUN.
 
