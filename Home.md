@@ -125,7 +125,7 @@ Step 2: Select _Connectivity > Beamformer-based connectivity imaging_.
 Step 3: Set parameters for the computation of alpha-gamma PAC and then press Run. 
 
 1. Comment - The prefix of the name of output files.
-2. Methods (Measures) - SILSC is for seed-based correlation imaging and BIPAC is for seed-based PAC imaging. In this tutorial, please select **BIPAC**.
+2. Methods (Measures) - SILSC is for seed-based correlation imaging [3] and BIPAC is for seed-based PAC imaging. In this tutorial, please select **BIPAC**.
 3. Options for BIPAC (ESC) - Nesting and nested frequency bands for PAC estimation, which should be set as alpha (**[8,12]Hz**) and gamma ([35,56]Hz) bands for the computation of alpha-gamma PAC. The ranges of a frequency band can be set as [0,0]Hz if the inputs are bandpass signals. In this tutorial, the reference signals placed in _FileB_ are trials of seed activity in _gamma band_. Thus, the nested frequency band can be set as **[0,0]Hz**.     
 4. Estimation options (Files A) - _Minimum variance time window_ is used in the computation of beamforming spatial filter. It should cover the time ranges that brain sources are activated. _Time range of interest_ is to define the time period to compute PAC and a sliding window moves within this time period in a step of _Temporal resolution_. For every step, a PAC map is computed. A small value of temporal resolution increases computation time. The _Minimum variance time window_ should be large enough to cover _Time range of interest_. Previously, the time-frequency maps show strong alpha and beta oscillations before performing finger-lifting and some of the oscillations decrease before or after performing the tasks. 
 Thus, we set a large time window **[-500, 500]ms** for _Minimum variance time window_ and _Time range of interest_ to cover these changes of oscillations. _Sliding window size_ defines the size of the sliding window and should be the same as the length of the reference signal, which is **800 ms** in this tutorial. _Regularization parameter_ influences the shape of a spatial filter, where a large value prevents overfitting but also allows more leakages from nearby sources. The default value **0.3%** is selected based on our simulation experiments.  
@@ -148,7 +148,9 @@ Step 5: Set parameters for the computation of beta-gamma PAC and then press Run.
 
 [2] Chen, Y.-S., C.-Y. Cheng, J.-C. Hsieh, and L.-F. Chen (2006), 'Maximum contrast beamformer for electromagnetic mapping of brain activity', IEEE Trans. Biomed., 53 (9), 1765-74.
 
-[3] Chan, H.-L., Y.-S. Chen, L.-F. Chen (2011), 'Maximum multiple-correlation beamformer for estimating source connectivities in electromagnetic brain activities', 33rd Conf. Proc. IEEE Eng. Med. Biol. Soc. (Boston, USA).
+[3] Chan, H.-L., L.-F. Chen, I.-T Chen, Y.-S. Chen (2015), 'Beamformer-based spatiotemporal imaging of linearly-related source components using electromagnetic neural signals', NeuroImage, 114, 1-17. 
+
+[4] Chan, H.-L., Y.-S. Chen, L.-F. Chen (2011), 'Maximum multiple-correlation beamformer for estimating source connectivities in electromagnetic brain activities', 33rd Conf. Proc. IEEE Eng. Med. Biol. Soc. (Boston, USA).
 
 
 
